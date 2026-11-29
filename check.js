@@ -95,6 +95,8 @@ for (const c of CHALLENGES) {
   assert.ok(new TextEncoder().encode('https://canteen-maastricht.expo.app/?' + c.id).length <= 42, 'il link della sfida deve stare nel QR: ' + c.id);
 }
 assert.equal(new Set(CHALLENGES.map(c => c.word)).size, CHALLENGES.length, 'parole segrete tutte diverse');
+const MENTI_LINK = vm.runInContext('MENTI_LINK', ctx);
+assert.ok(MENTI_LINK === '' || (/^https:\/\/www\.menti\.com\/\w+$/.test(MENTI_LINK) && new TextEncoder().encode(MENTI_LINK).length <= 42), 'link di Mentimeter sbagliato o troppo lungo per il QR');
 // Le missioni devono essere fattibili con il menu di partenza.
 const everyDish = [...MENU.daily, ...Object.values(MENU.seasonal).flat(), ...MENU.glutenFree];
 assert.ok(everyDish.some(d => d.al.includes('fish')), 'serve un piatto con il pesce (sfida 2)');

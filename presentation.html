@@ -48,6 +48,7 @@ h2{font-size:4.3cqw;font-weight:800;line-height:1.06;letter-spacing:-.015em}
 .glass{padding:1.8cqw;border:1px solid var(--line);border-radius:1.4cqw;background:var(--glass);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .poll{display:flex;align-items:center;gap:2cqw}
 .poll .big{font-size:2.6cqw;font-weight:800}
+.poll .big.linktext{font-size:1.9cqw;line-height:1.2;white-space:pre-line}
 .code{margin-top:.6cqh;font-size:3.2cqw;font-weight:800;letter-spacing:.08em;font-variant-numeric:tabular-nums}
 .results{display:none;align-self:flex-start;padding:.6cqw 1.2cqw;border:1px solid var(--line);border-radius:999px;font-size:1.1cqw;text-decoration:none}
 .has-results .results{display:inline-block}
@@ -392,7 +393,18 @@ document.querySelectorAll('[data-qr="app"]').forEach(el => { el.innerHTML = qrSv
 document.querySelectorAll('[data-qr^="race"]').forEach(el => { el.innerHTML = qrSvg(`${APP_URL}/?${el.dataset.qr}`); });
 document.querySelectorAll('[data-qr="poll"]').forEach(el => { el.innerHTML = qrSvg(pollQr); });
 document.querySelectorAll('[data-code]').forEach(el => {
-  el.textContent = MENTI.code ? MENTI.code.replace(/\D/g, '').replace(/^(\d{4})(\d+)/, '$1 $2') : '···· ····';
+  if (MENTI.code) {
+    el.textContent = MENTI.code.replace(/\D/g, '').replace(/^(\d{4})(\d+)/, '$1 $2');
+  } else if (MENTI.link) {
+    // Senza codice si mostra il link breve, che non scade: "menti.com/al2kdjs5cjti".
+    const box = el.parentElement;
+    box.querySelectorAll('.muted').forEach(m => { if (/enter the code/.test(m.textContent)) m.remove(); });
+    box.querySelector('.big').textContent = MENTI.link.replace(/^https?:\/\/(www\.)?/, '').replace('/', '/\n');
+    box.querySelector('.big').classList.add('linktext');
+    el.remove();
+  } else {
+    el.textContent = '···· ····';
+  }
 });
 if (MENTI.results) {
   document.querySelectorAll('.results').forEach(a => { a.href = MENTI.results; });

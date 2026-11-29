@@ -29,7 +29,8 @@ const CHALLENGES = [
   // 3 · Lunch break: check-in al tavolo, ordine da asporto pagato, posto lasciato in tempo
   { id: 'race3', word: 'STAMPPOT', missions: ['checkIn', 'paid', 'onTime'] },
 ];
-const MENTI_LINK = '';   // link di partecipazione di Mentimeter (Share → participation link); vuoto = menti.com
+// Link di partecipazione della presentazione "Canteen Maastricht" su Mentimeter (non scade, a differenza del codice a 8 cifre).
+const MENTI_LINK = 'https://www.menti.com/al2kdjs5cjti';
 
 const MAX_SEAT_MINUTES = 30;   // tempo massimo al tavolo
 const LUNCH = { open: '11:30', close: '14:30' };   // orario pranzo, lunedì-venerdì

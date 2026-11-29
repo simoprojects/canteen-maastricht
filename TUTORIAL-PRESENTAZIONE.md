@@ -1,0 +1,87 @@
+# Tutorial: la presentazione di Canteen Maastricht
+
+Durata: circa 13 minuti, 11 slide in inglese.
+Ti servono: un computer collegato al proiettore, internet, il tuo account Mentimeter.
+
+| Cosa | Indirizzo |
+|---|---|
+| Presentazione (le slide) | https://canteen-maastricht.expo.app/presentation.html |
+| App (per il pubblico) | https://canteen-maastricht.expo.app |
+| Mentimeter (sondaggi e classifica) | mentimeter.com → presentazione "Canteen Maastricht" |
+| Link per votare (è già nei QR delle slide) | https://www.menti.com/al2kdjs5cjti |
+
+---
+
+## 1. Il giorno prima
+
+1. Apri la presentazione sul computer e scorrila tutta con le frecce → e ←.
+2. Inquadra con il telefono i QR delle slide 5, 6 e 8 e fai le tre sfide, per sapere cosa vedrà il pubblico.
+3. Rileggi le note: nella presentazione premi **N** (le vedi in basso, con i tempi).
+
+> Le prove fatte da soli vanno bene. Se fai una prova con altre persone che votano su Mentimeter, avvisami prima del giorno vero: sistemo io i risultati, così la classifica parte da zero.
+
+## 2. Dieci minuti prima
+
+1. Sul computer del proiettore apri **due schede** del browser:
+   - **Scheda A:** la presentazione (link in alto).
+   - **Scheda B:** mentimeter.com → accedi → apri "Canteen Maastricht" → premi **Present** (in alto a destra).
+2. Torna alla scheda A e premi **F** per lo schermo intero.
+3. Per passare da una scheda all'altra usa **Ctrl+Tab** (oppure clicca la scheda).
+4. Controlla che internet funzioni: senza internet non si vedono foto, app e sondaggi.
+
+## 3. Durante la presentazione
+
+**Come funziona Mentimeter:** il pubblico vede sul telefono **solo la domanda che stai mostrando tu** su Mentimeter. Quindi, a ogni sondaggio o sfida, passa alla scheda B e porta Mentimeter sulla slide giusta.
+
+| Slide della presentazione | Cosa fai su Mentimeter (scheda B) |
+|---|---|
+| 1 · Your canteen, in your pocket | niente |
+| 2 · How long do you wait…? | slide 1: il pubblico vota (circa 30 secondi), poi leggi i risultati |
+| 3 · The problem | niente |
+| 4 · The solution | niente |
+| 5 · Sfida 1 "First lunch" | slide 2 (quiz) → poi slide 3 (classifica) |
+| 6 · Sfida 2 "Menu detective" | slide 4 (quiz) → poi slide 5 (classifica) |
+| 7 · My card | niente |
+| 8 · Sfida 3 "Lunch break" | slide 6 (quiz) → poi slide 7 (classifica finale) |
+| 9 · Wednesday dinner | slide 8: nuvola di parole con i temi proposti |
+| 10 · Behind the counter | niente |
+| 11 · Would you use it? | slide 9: voto da 1 a 5, poi ringrazi e rispondi alle domande |
+
+### Come si gioca una sfida (slide 5, 6 e 8)
+
+1. Lascia la slide della sfida sullo schermo: il pubblico inquadra il QR e vede la schermata di partenza.
+2. Passa a Mentimeter (scheda B) e porta la presentazione sulla domanda del quiz di quella sfida.
+3. Di' "3, 2, 1, via!":
+   - il pubblico preme **Start** nell'app;
+   - tu premi **Invio** su Mentimeter (oppure il pulsante **Start countdown**): parte il tempo per rispondere, 3 minuti.
+4. Chi finisce le 3 missioni vede la **parola segreta** e preme **Type it on menti.com**, che apre direttamente Mentimeter, e la scrive lì.
+5. Le parole segrete (le maiuscole non contano):
+   - sfida 1: **VLAAI**
+   - sfida 2: **KROKET**
+   - sfida 3: **STAMPPOT**
+6. Quando il tempo finisce, Mentimeter mostra le risposte. Vai alla slide dopo: è la **classifica**, che somma i punti delle sfide giocate fino a lì. Chi risponde prima prende più punti (da 1000 a 500).
+7. Torna alla presentazione (scheda A) e vai avanti.
+
+**La prima volta che entra in un quiz,** Mentimeter chiede a ognuno un soprannome: è il nome che comparirà in classifica.
+
+### Suggerimenti se qualcuno si blocca
+
+- **Sfida 2:** il piatto con il pesce (kibbeling) è nel menu del **venerdì**: nel Menu tocca "Fri". Per il filtro, tocca "Gluten-free".
+- **Sfida 3:** per fare il check-in basta il pulsante **Simulate scan (demo)**: se il telefono chiede la fotocamera, si può dire di no.
+- **Sfida 1:** l'olandese si attiva con il pulsante **NL** in alto a destra.
+
+## 4. Tasti utili
+
+| Dove | Tasto | Cosa fa |
+|---|---|---|
+| Presentazione | → / ← oppure il telecomando | slide successiva / precedente |
+| Presentazione | F | schermo intero |
+| Presentazione | N | mostra / nasconde le note (le vede anche il pubblico!) |
+| Mentimeter | Invio | fa partire il tempo di una domanda quiz |
+| Browser | Ctrl+Tab | passa all'altra scheda |
+
+## 5. Da sapere
+
+- **Link per votare:** non scade. Il codice a 8 cifre che Mentimeter mostra in alto invece scade dopo pochi giorni: non usarlo, i QR delle slide usano già il link.
+- **Partecipanti:** il piano gratuito di Mentimeter ha dei limiti (sul numero di partecipanti al mese o sui risultati, a seconda di quando è stato creato l'account). Se in sala siete più di 50, controlla prima su mentimeter.com/plans.
+- **Telecomando dal telefono:** su Mentimeter, nel menu **More** della presentazione, c'è **Open Mentimote**: ti permette di cambiare slide di Mentimeter dal telefono.
