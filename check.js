@@ -83,7 +83,23 @@ assert.equal(app.missionOf('book', 'fasos'), 'seat'); assert.equal(app.missionOf
 assert.equal(app.missionOf('cart', { diet: 'vegan' }), 'vegan'); assert.equal(app.missionOf('cart', { diet: 'veg' }), null, 'vegetariano non basta');
 assert.equal(app.missionOf('lang', 'nl'), 'dutch'); assert.equal(app.missionOf('lang', 'en'), null);
 assert.equal(app.raceTime(47300), '0:47.3'); assert.equal(app.raceTime(125099), '2:05.0'); assert.equal(app.raceTime(-5), '0:00.0');
-assert.ok(new TextEncoder().encode('https://canteen-maastricht.expo.app/?race').length <= 42, 'il link della sfida deve stare nel QR');
+assert.equal(app.missionOf('filter', 'gf'), 'glutenFree'); assert.equal(app.missionOf('filter', 'vegan'), null);
+assert.equal(app.missionOf('dish', { al: ['fish', 'gluten'] }), 'fish'); assert.equal(app.missionOf('dish', { al: ['milk'] }), null);
+assert.equal(app.missionOf('maps', 'law'), 'lawMap'); assert.equal(app.missionOf('maps', 'sbe'), null);
+assert.equal([app.missionOf('checkin'), app.missionOf('paid'), app.missionOf('ontime')].join(), 'checkIn,paid,onTime');
+const { CHALLENGES, MISSION_KEYS, RACE_NAMES } = vm.runInContext('({ CHALLENGES, MISSION_KEYS, RACE_NAMES })', ctx);
+assert.equal(CHALLENGES.map(c => c.id).join(), 'race,race2,race3', 'tre sfide, con il link della prima invariato');
+for (const c of CHALLENGES) {
+  assert.ok(c.missions.length === 3 && c.missions.every(m => MISSION_KEYS[m]), 'missioni senza testo: ' + c.id);
+  assert.ok(/^[A-Z]{4,12}$/.test(c.word) && RACE_NAMES[c.id], 'parola o nome mancante: ' + c.id);
+  assert.ok(new TextEncoder().encode('https://canteen-maastricht.expo.app/?' + c.id).length <= 42, 'il link della sfida deve stare nel QR: ' + c.id);
+}
+assert.equal(new Set(CHALLENGES.map(c => c.word)).size, CHALLENGES.length, 'parole segrete tutte diverse');
+// Le missioni devono essere fattibili con il menu di partenza.
+const everyDish = [...MENU.daily, ...Object.values(MENU.seasonal).flat(), ...MENU.glutenFree];
+assert.ok(everyDish.some(d => d.al.includes('fish')), 'serve un piatto con il pesce (sfida 2)');
+assert.ok([...MENU.daily, ...MENU.glutenFree].some(d => d.diet === 'vegan'), 'serve un piatto vegano sempre disponibile per l\'asporto (sfida 1)');
+assert.ok(CANTEENS.some(c => c.id === 'fasos') && CANTEENS.some(c => c.id === 'law'), 'servono le canteen FASoS e Law');
 
 /* --- Cena del mercoledì: gio-sab idee, dom decisione, lun-mer tema annunciato --- */
 assert.equal([0, 1, 2, 3, 4, 5, 6].map(app.dinnerPhase).join(),

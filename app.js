@@ -215,6 +215,12 @@ function missionOf(kind, value) {
   if (kind === 'book' && value === 'fasos') return 'seat';             // posto prenotato alla FASoS
   if (kind === 'cart' && value && value.diet === 'vegan') return 'vegan'; // piatto vegano nell'asporto
   if (kind === 'lang' && value === 'nl') return 'dutch';                // app passata in olandese
+  if (kind === 'filter' && value === 'gf') return 'glutenFree';         // menu filtrato: solo senza glutine
+  if (kind === 'dish' && value && Array.isArray(value.al) && value.al.includes('fish')) return 'fish'; // scheda di un piatto con pesce
+  if (kind === 'maps' && value === 'law') return 'lawMap';              // mappa della canteen di Law
+  if (kind === 'checkin') return 'checkIn';                             // presenza registrata al tavolo
+  if (kind === 'paid') return 'paid';                                   // ordine da asporto pagato
+  if (kind === 'ontime') return 'onTime';                               // posto lasciato in tempo
   return null;
 }
 
@@ -319,10 +325,17 @@ let applied = null;       // nome di chi ha appena inviato la candidatura
 let lastRoute = '';
 let points = monthPoints(null);   // punti del mese: { month, points, coffeesUsed, log }
 let seatPhase = '';       // posto occupato: 'on' durante il tempo, 'grace' nei minuti di tolleranza
-let race = null;          // sfida a tempo: { startedAt, done: { missione: ms dall'avvio }, finishedAt }
+let race = null;          // sfida a tempo: { id, startedAt, done: { missione: ms dall'avvio }, finishedAt }
+let raceId = null;        // sfida scelta dall'indirizzo: 'race', 'race2' o 'race3'
 
-// Missioni della sfida → testo da mostrare.
-const MISSION_KEYS = { seat: 'raceSeat', vegan: 'raceVegan', dutch: 'raceDutch' };
+// Missioni e nomi delle sfide → testo da mostrare.
+const MISSION_KEYS = {
+  seat: 'raceSeat', vegan: 'raceVegan', dutch: 'raceDutch',
+  glutenFree: 'raceGlutenFree', fish: 'raceFish', lawMap: 'raceLawMap',
+  checkIn: 'raceCheckIn', paid: 'racePaid', onTime: 'raceOnTime',
+};
+const RACE_NAMES = { race: 'raceName1', race2: 'raceName2', race3: 'raceName3' };
+const challenge = () => CHALLENGES.find(c => c.id === raceId);
 
 // Voci dello storico dei punti → testo da mostrare.
 const LOG_KEYS = { till: 'logTill', takeaway: 'logTakeaway', ontime: 'logOnTime', demo: 'logDemo' };
@@ -545,6 +558,7 @@ function openMaps(id) {
     <h2>${t('openIn')}</h2>
     <p class="muted">${esc(c.address)}</p>
     ${links.map(([label, url]) => `<a class="btn ghost" href="${url}" target="_blank" rel="noopener" onclick="closeSheet()">${icon('map-pin')}${label}</a>`).join('')}`);
+  raceEvent('maps', c.id);
 }
 
 function canteen(id) {
@@ -673,6 +687,7 @@ function checkOut() {
   if (!booking || !booking.checkedInAt) return;
   const got = earn(onTimePoints(Date.now(), seatEnd()), 'ontime', booking.canteen);
   endBooking(got ? 'leftOnTime' : 'seatLeft', { n: got });
+  if (got) raceEvent('ontime');
 }
 
 /* --- Scansione del QR sul tavolo --- */
@@ -728,6 +743,7 @@ function checkIn() {
   store.set('booking', booking);
   toast(t('checkedIn'));
   show(`book/${booking.canteen}`);
+  raceEvent('checkin');
 }
 
 /* --- Asporto: scelta dei piatti, pagamento in app, ritiro --- */
@@ -830,6 +846,7 @@ function payOrder(event, id) {
   toast(t('orderPaid'));
   render();
   document.getElementById('view').scrollTop = 0;
+  raceEvent('paid');
 }
 
 function orderTicket() {
@@ -890,7 +907,7 @@ function menu() {
 }
 
 function setMenuDay(day) { menuDay = day; render(); }
-function setMenuFilter(filter) { menuFilter = filter; render(); }
+function setMenuFilter(filter) { menuFilter = filter; render(); raceEvent('filter', filter); }
 
 // Dettaglio di un piatto: foto, allergeni e valori nutrizionali.
 function openDish(id) {
@@ -908,6 +925,7 @@ function openDish(id) {
     <table class="nutri">${NUTRIENTS.map((nutrient, i) => `<tr class="${nutrient.sub ? 'sub' : ''}"><th scope="row">${L(nutrient)}</th><td>${num(d.n[i])} ${nutrient.unit}</td></tr>`).join('')}</table>
     <p class="hint">${t('traces')}</p>
     ${ph && ph.by ? `<p class="credit">${t('photoCredit', { by: ph.by, license: ph.license })} · <a href="${esc(ph.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></p>` : ''}`);
+  raceEvent('dish', d);
 }
 
 /* --- La mia tessera: QR personale (cambia ogni 3 secondi), sconti, punti e premi --- */
@@ -1213,9 +1231,10 @@ function openRaceStart() {
   dlg.innerHTML = `
     <div class="race-in">
       <span class="tour-ic">${icon('clock')}</span>
-      <h2>${t('raceTitle')}</h2>
+      <p class="race-kicker">${t('raceTitle')} · ${t('raceRound', { n: CHALLENGES.indexOf(challenge()) + 1, total: CHALLENGES.length })}</p>
+      <h2>${t(RACE_NAMES[raceId])}</h2>
       <p class="lead">${t('raceIntro')}</p>
-      <ol class="card steps race-steps">${CHALLENGE.missions.map(m => `<li>${t(MISSION_KEYS[m])}</li>`).join('')}</ol>
+      <ol class="card steps race-steps">${challenge().missions.map(m => `<li>${t(MISSION_KEYS[m])}</li>`).join('')}</ol>
       <button class="btn" onclick="startRace()">${t('raceStart')}</button>
       <p class="hint">${t('raceTip')}</p>
     </div>`;
@@ -1228,7 +1247,7 @@ function startRace() {
   store.set('booking', null);
   store.set('order', null);
   store.set('lang', 'en');
-  race = { startedAt: Date.now(), done: {}, finishedAt: null };
+  race = { id: raceId, startedAt: Date.now(), done: {}, finishedAt: null };
   store.set('race', race);
   document.getElementById('race').close();
   show('home');
@@ -1238,14 +1257,14 @@ function startRace() {
 function raceEvent(kind, value) {
   if (!race || !race.startedAt || race.finishedAt) return;
   const mission = missionOf(kind, value);
-  if (!mission || !CHALLENGE.missions.includes(mission) || race.done[mission]) return;
+  if (!mission || !challenge().missions.includes(mission) || race.done[mission]) return;
   race.done[mission] = Date.now() - race.startedAt;
-  const n = CHALLENGE.missions.filter(m => race.done[m]).length;
-  if (n === CHALLENGE.missions.length) race.finishedAt = Date.now();
+  const n = challenge().missions.filter(m => race.done[m]).length;
+  if (n === challenge().missions.length) race.finishedAt = Date.now();
   store.set('race', race);
   renderRaceHud();
   if (race.finishedAt) openRaceFinish();
-  else toast(t('raceMissionDone', { n, total: CHALLENGE.missions.length }));
+  else toast(t('raceMissionDone', { n, total: challenge().missions.length }));
 }
 
 // Schermata finale: tempo, parola segreta e pulsante per scriverla su Mentimeter.
@@ -1256,8 +1275,8 @@ function openRaceFinish() {
       <p class="badge green">${icon('check')}${t('raceDone')}</p>
       <p class="race-big">${raceTime(raceElapsed())}</p>
       <p class="muted">${t('raceWordLabel')}</p>
-      <p class="secret">${esc(CHALLENGE.word)}</p>
-      <a class="btn" href="${esc(CHALLENGE.menti || 'https://www.menti.com')}" target="_blank" rel="noopener">${t('raceTypeIt')}</a>
+      <p class="secret">${esc(challenge().word)}</p>
+      <a class="btn" href="${esc(MENTI_LINK || 'https://www.menti.com')}" target="_blank" rel="noopener">${t('raceTypeIt')}</a>
       <button class="btn ghost" onclick="exitRace()">${t('raceExit')}</button>
       <button class="btn text" onclick="restartRace()">${t('raceAgain')}</button>
     </div>`;
@@ -1274,6 +1293,7 @@ function restartRace() {
 // Esce dalla sfida e torna all'app normale (toglie "?race" dall'indirizzo).
 function exitRace() {
   race = null;
+  raceId = null;
   store.set('race', null);
   const dlg = document.getElementById('race');
   if (dlg.open) dlg.close();
@@ -1292,7 +1312,7 @@ function renderRaceHud() {
   document.body.classList.toggle('racing', on);
   hud.hidden = !on;
   if (!on) return;
-  const total = CHALLENGE.missions.length, n = CHALLENGE.missions.filter(m => race.done[m]).length;
+  const total = challenge().missions.length, n = challenge().missions.filter(m => race.done[m]).length;
   hud.style.bottom = `${document.getElementById('tabs').offsetHeight + 8}px`;
   hud.innerHTML = `
     <div class="race-head">
@@ -1302,7 +1322,7 @@ function renderRaceHud() {
     </div>
     ${race.finishedAt
       ? `<button class="btn small race-word" onclick="openRaceFinish()">${t('raceShowWord')}</button>`
-      : `<ul class="race-list">${CHALLENGE.missions.map(m => `<li class="${race.done[m] ? 'ok' : ''}">${icon(race.done[m] ? 'circle-check' : 'circle')}${t(MISSION_KEYS[m])}</li>`).join('')}</ul>`}`;
+      : `<ul class="race-list">${challenge().missions.map(m => `<li class="${race.done[m] ? 'ok' : ''}">${icon(race.done[m] ? 'circle-check' : 'circle')}${t(MISSION_KEYS[m])}</li>`).join('')}</ul>`}`;
 }
 
 /* ---------- Disegno della pagina ---------- */
@@ -1413,13 +1433,15 @@ function boot() {
   window.addEventListener('hashchange', render);
   setInterval(tick, 100);
 
-  // Sfida a tempo: solo se l'app è stata aperta dal QR della presentazione (indirizzo con "?race").
-  const racing = new URLSearchParams(location.search).has('race');
+  // Sfida a tempo: solo se l'app è stata aperta dal QR della presentazione ("?race", "?race2" o "?race3").
+  const params = new URLSearchParams(location.search);
+  raceId = (CHALLENGES.find(c => params.has(c.id)) || {}).id || null;
+  const racing = !!raceId;
   const r = racing ? store.get('race', null) : null;
-  if (r && Number.isFinite(r.startedAt) && r.done && typeof r.done === 'object') {
+  if (r && r.id === raceId && Number.isFinite(r.startedAt) && r.done && typeof r.done === 'object') {
     race = {
-      startedAt: r.startedAt, finishedAt: Number(r.finishedAt) || null,
-      done: Object.fromEntries(CHALLENGE.missions.filter(m => Number.isFinite(r.done[m])).map(m => [m, r.done[m]])),
+      id: raceId, startedAt: r.startedAt, finishedAt: Number(r.finishedAt) || null,
+      done: Object.fromEntries(challenge().missions.filter(m => Number.isFinite(r.done[m])).map(m => [m, r.done[m]])),
     };
   }
   if (racing && !race) lang = 'en';   // la sfida parte in inglese: una delle missioni è passare all'olandese

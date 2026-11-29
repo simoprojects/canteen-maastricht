@@ -18,14 +18,18 @@ const REWARDS = {
   goldDiscount: 0.2,    // quanto vale quello sconto (al posto dello sconto giornaliero, non in più)
 };
 
-// Sfida a tempo per la presentazione: il QR della slide apre l'app con "?race".
-// Chi completa le missioni vede la parola segreta e la scrive su Mentimeter (domanda Quiz "Type answer"):
-// Mentimeter dà più punti a chi è più veloce e mostra la classifica.
-const CHALLENGE = {
-  word: 'VLAAI',
-  menti: '',                            // link di partecipazione di Mentimeter (Share); vuoto = menti.com
-  missions: ['seat', 'vegan', 'dutch'], // posto alla FASoS, piatto vegano nell'asporto, app in olandese
-};
+// Sfide a tempo per la presentazione: ogni QR apre l'app con "?race", "?race2" oppure "?race3".
+// Chi completa le 3 missioni vede la parola segreta e la scrive su Mentimeter (domanda Quiz "Type answer"):
+// Mentimeter dà più punti a chi è più veloce e somma i punti delle tre sfide nella classifica.
+const CHALLENGES = [
+  // 1 · First lunch: posto alla FASoS, piatto vegano nell'asporto, app in olandese
+  { id: 'race', word: 'VLAAI', missions: ['seat', 'vegan', 'dutch'] },
+  // 2 · Menu detective: menu solo senza glutine, piatto con il pesce, mappa della canteen di Law
+  { id: 'race2', word: 'KROKET', missions: ['glutenFree', 'fish', 'lawMap'] },
+  // 3 · Lunch break: check-in al tavolo, ordine da asporto pagato, posto lasciato in tempo
+  { id: 'race3', word: 'STAMPPOT', missions: ['checkIn', 'paid', 'onTime'] },
+];
+const MENTI_LINK = '';   // link di partecipazione di Mentimeter (Share → participation link); vuoto = menti.com
 
 const MAX_SEAT_MINUTES = 30;   // tempo massimo al tavolo
 const LUNCH = { open: '11:30', close: '14:30' };   // orario pranzo, lunedì-venerdì
