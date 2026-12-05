@@ -1448,7 +1448,8 @@ function boot() {
   render();
   if (racing) {
     if (!race) openRaceStart(); else if (race.finishedAt) openRaceFinish();
-  } else if (!store.get('tourDone', false)) {
+  } else if (currentRoute() === 'home' && !store.get('tourDone', false)) {
+    // Il tour parte solo dalla home: chi arriva da un QR con una schermata precisa (es. "#qr") la vede subito.
     openTour();
   }
 }
