@@ -396,7 +396,7 @@ document.querySelectorAll('[data-code]').forEach(el => {
   if (MENTI.code) {
     el.textContent = MENTI.code.replace(/\D/g, '').replace(/^(\d{4})(\d+)/, '$1 $2');
   } else if (MENTI.link) {
-    // Senza codice si mostra il link breve, che non scade: "menti.com/al2kdjs5cjti".
+    // Senza codice si mostra il link breve, per esempio "menti.com/alkgtj277m88".
     const box = el.parentElement;
     box.querySelectorAll('.muted').forEach(m => { if (/enter the code/.test(m.textContent)) m.remove(); });
     box.querySelector('.big').textContent = MENTI.link.replace(/^https?:\/\/(www\.)?/, '').replace('/', '/\n');

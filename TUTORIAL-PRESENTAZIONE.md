@@ -8,7 +8,7 @@ Ti servono: un computer collegato al proiettore, internet, il tuo account Mentim
 | Presentazione (le slide) | https://canteen-maastricht.expo.app/presentation.html |
 | App (per il pubblico) | https://canteen-maastricht.expo.app |
 | Mentimeter (sondaggi e classifica) | mentimeter.com → presentazione "Canteen Maastricht" |
-| Link per votare (è già nei QR delle slide) | https://www.menti.com/al2kdjs5cjti |
+| Link per votare (è già nei QR delle slide) | https://www.menti.com/alkgtj277m88 (vale fino al 9 dicembre) |
 
 ---
 
