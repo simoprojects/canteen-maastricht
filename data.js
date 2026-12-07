@@ -19,15 +19,15 @@ const REWARDS = {
 };
 
 // Sfide a tempo per la presentazione: ogni QR apre l'app con "?race", "?race2" oppure "?race3".
-// Chi completa le 3 missioni vede la parola segreta e la scrive su Mentimeter (domanda Quiz "Type answer"):
+// Chi completa le 2 missioni vede la parola segreta e la scrive su Mentimeter (domanda Quiz "Type answer"):
 // Mentimeter dà più punti a chi è più veloce e somma i punti delle tre sfide nella classifica.
 const CHALLENGES = [
-  // 1 · First lunch: posto alla FASoS, piatto vegano nell'asporto, app in olandese
-  { id: 'race', word: 'VLAAI', missions: ['seat', 'vegan', 'dutch'] },
-  // 2 · Menu detective: menu solo senza glutine, piatto con le noci, mappa della canteen di Law
-  { id: 'race2', word: 'KROKET', missions: ['glutenFree', 'nuts', 'lawMap'] },
-  // 3 · Lunch break: check-in al tavolo, ordine da asporto pagato, posto lasciato in tempo
-  { id: 'race3', word: 'STAMPPOT', missions: ['checkIn', 'paid', 'onTime'] },
+  // 1 · Ready, set, lunch!: posto prenotato in una canteen qualsiasi, QR personale aperto
+  { id: 'race', word: 'VLAAI', missions: ['seat', 'card'] },
+  // 2 · Menu detective: piatto con le noci aperto, piatto qualsiasi nell'asporto
+  { id: 'race2', word: 'KROKET', missions: ['nuts', 'takeaway'] },
+  // 3 · Beat the clock: idea per la cena del mercoledì, pagina "Work with us!"
+  { id: 'race3', word: 'STAMPPOT', missions: ['idea', 'jobs'] },
 ];
 // Link di partecipazione della presentazione "Canteen Maastricht" su Mentimeter.
 // Attenzione: Mentimeter lo cambia quando scade il codice a 8 cifre (questo vale fino al 9/12/2026).

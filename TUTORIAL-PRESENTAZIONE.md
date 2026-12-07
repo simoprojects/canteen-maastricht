@@ -54,7 +54,7 @@ Ti servono: un computer collegato al proiettore, internet, il tuo account Mentim
 3. Di' "3, 2, 1, via!":
    - il pubblico preme **Start** nell'app;
    - tu premi **Invio** su Mentimeter (oppure il pulsante **Start countdown**): parte il tempo per rispondere, 3 minuti.
-4. Chi finisce le 3 missioni vede la **parola segreta** e preme **Type it on menti.com**, che apre direttamente Mentimeter, e la scrive lì.
+4. Chi finisce le 2 missioni vede la **parola segreta** e preme **Type it on menti.com**, che apre direttamente Mentimeter, e la scrive lì.
 5. Le parole segrete (le maiuscole non contano):
    - sfida 1: **VLAAI**
    - sfida 2: **KROKET**
@@ -66,9 +66,11 @@ Ti servono: un computer collegato al proiettore, internet, il tuo account Mentim
 
 ### Suggerimenti se qualcuno si blocca
 
-- **Sfida 2:** basta aprire un piatto con le noci (per esempio il banana bread o la carrot cake): tocca il piatto e guarda gli allergeni. Per il filtro, tocca "Gluten-free".
-- **Sfida 3:** per fare il check-in basta il pulsante **Simulate scan (demo)**: se il telefono chiede la fotocamera, si può dire di no.
-- **Sfida 1:** l'olandese si attiva con il pulsante **NL** in alto a destra.
+- Ogni missione nell'app ha sotto, in piccolo, la strada da seguire (per esempio "Tap My card at the bottom").
+- **Sfida 1:** va bene qualsiasi canteen. Il QR si apre toccando **My card** in basso.
+- **Sfida 2:** basta aprire un piatto con le noci (per esempio il banana bread o la carrot cake): tocca il piatto e guarda gli allergeni. Per l'asporto va bene qualsiasi piatto: Home › Takeaway › **+**.
+- **Sfida 3:** durante la sfida il modulo delle idee in **Dinner** è aperto anche se non è giovedì. "Work with us!" si apre toccando **Jobs** in basso.
+- La sfida resta sempre in inglese, anche se qualcuno passa l'app in olandese.
 
 ## 4. Tasti utili
 

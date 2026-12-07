@@ -79,18 +79,16 @@ assert.equal(app.monthPoints({ month: '2026-11', points: 'tanti' }, new Date(202
 assert.equal(app.resetDate(new Date(2026, 11, 15)).getTime(), new Date(2027, 0, 1).getTime(), 'a dicembre si azzera il 1° gennaio');
 
 /* --- Sfida a tempo --- */
-assert.equal(app.missionOf('book', 'fasos'), 'seat'); assert.equal(app.missionOf('book', 'law'), null, 'solo la FASoS conta');
-assert.equal(app.missionOf('cart', { diet: 'vegan' }), 'vegan'); assert.equal(app.missionOf('cart', { diet: 'veg' }), null, 'vegetariano non basta');
-assert.equal(app.missionOf('lang', 'nl'), 'dutch'); assert.equal(app.missionOf('lang', 'en'), null);
-assert.equal(app.raceTime(47300), '0:47.3'); assert.equal(app.raceTime(125099), '2:05.0'); assert.equal(app.raceTime(-5), '0:00.0');
-assert.equal(app.missionOf('filter', 'gf'), 'glutenFree'); assert.equal(app.missionOf('filter', 'vegan'), null);
+assert.equal(app.missionOf('book', 'law'), 'seat', 'va bene qualsiasi canteen');
+assert.equal(app.missionOf('view', 'qr'), 'card'); assert.equal(app.missionOf('view', 'jobs'), 'jobs'); assert.equal(app.missionOf('view', 'menu'), null);
 assert.equal(app.missionOf('dish', { al: ['nuts', 'gluten'] }), 'nuts'); assert.equal(app.missionOf('dish', { al: ['milk'] }), null);
-assert.equal(app.missionOf('maps', 'law'), 'lawMap'); assert.equal(app.missionOf('maps', 'sbe'), null);
-assert.equal([app.missionOf('checkin'), app.missionOf('paid'), app.missionOf('ontime')].join(), 'checkIn,paid,onTime');
+assert.equal(app.missionOf('cart', { diet: '' }), 'takeaway', 'va bene qualsiasi piatto'); assert.equal(app.missionOf('idea'), 'idea');
+assert.equal(app.missionOf('lang', 'nl'), null, 'l\'olandese non è più una missione');
+assert.equal(app.raceTime(47300), '0:47.3'); assert.equal(app.raceTime(125099), '2:05.0'); assert.equal(app.raceTime(-5), '0:00.0');
 const { CHALLENGES, MISSION_KEYS, RACE_NAMES } = vm.runInContext('({ CHALLENGES, MISSION_KEYS, RACE_NAMES })', ctx);
 assert.equal(CHALLENGES.map(c => c.id).join(), 'race,race2,race3', 'tre sfide, con il link della prima invariato');
 for (const c of CHALLENGES) {
-  assert.ok(c.missions.length === 3 && c.missions.every(m => MISSION_KEYS[m]), 'missioni senza testo: ' + c.id);
+  assert.ok(c.missions.length === 2 && c.missions.every(m => MISSION_KEYS[m] && MISSION_KEYS[m].every(k => I18N.en[k])), 'missioni senza testo: ' + c.id);
   assert.ok(/^[A-Z]{4,12}$/.test(c.word) && RACE_NAMES[c.id], 'parola o nome mancante: ' + c.id);
   assert.ok(new TextEncoder().encode('https://canteen-maastricht.expo.app/?' + c.id).length <= 42, 'il link della sfida deve stare nel QR: ' + c.id);
 }
@@ -100,8 +98,6 @@ assert.ok(MENTI_LINK === '' || (/^https:\/\/www\.menti\.com\/\w+$/.test(MENTI_LI
 // Le missioni devono essere fattibili con il menu di partenza.
 const everyDish = [...MENU.daily, ...Object.values(MENU.seasonal).flat(), ...MENU.glutenFree];
 assert.ok(everyDish.some(d => d.al.includes('nuts')), 'serve un piatto con le noci (sfida 2)');
-assert.ok([...MENU.daily, ...MENU.glutenFree].some(d => d.diet === 'vegan'), 'serve un piatto vegano sempre disponibile per l\'asporto (sfida 1)');
-assert.ok(CANTEENS.some(c => c.id === 'fasos') && CANTEENS.some(c => c.id === 'law'), 'servono le canteen FASoS e Law');
 
 /* --- Cena del mercoledì: gio-sab idee, dom decisione, lun-mer tema annunciato --- */
 assert.equal([0, 1, 2, 3, 4, 5, 6].map(app.dinnerPhase).join(),
@@ -177,7 +173,7 @@ for (const key of keys) {
   assert.equal(slots(I18N.en[key]), slots(I18N.nl[key]), 'parti tra graffe diverse tra le due lingue: ' + key);
   assert.ok(code.includes(`'${key}'`), 'testo mai usato dall\'app: ' + key);
 }
-for (const [, key] of code.matchAll(/\bt\('(\w+)'/g)) assert.ok(I18N.en[key], 'testo mancante: ' + key);
+for (const [, key] of code.matchAll(/\btEn?\('(\w+)'/g)) assert.ok(I18N.en[key], 'testo mancante: ' + key);
 
 /* --- Icone: ogni icona usata esiste in icons.svg --- */
 const svg = read('icons.svg');
