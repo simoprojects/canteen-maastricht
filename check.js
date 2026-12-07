@@ -84,7 +84,7 @@ assert.equal(app.missionOf('cart', { diet: 'vegan' }), 'vegan'); assert.equal(ap
 assert.equal(app.missionOf('lang', 'nl'), 'dutch'); assert.equal(app.missionOf('lang', 'en'), null);
 assert.equal(app.raceTime(47300), '0:47.3'); assert.equal(app.raceTime(125099), '2:05.0'); assert.equal(app.raceTime(-5), '0:00.0');
 assert.equal(app.missionOf('filter', 'gf'), 'glutenFree'); assert.equal(app.missionOf('filter', 'vegan'), null);
-assert.equal(app.missionOf('dish', { al: ['fish', 'gluten'] }), 'fish'); assert.equal(app.missionOf('dish', { al: ['milk'] }), null);
+assert.equal(app.missionOf('dish', { al: ['nuts', 'gluten'] }), 'nuts'); assert.equal(app.missionOf('dish', { al: ['milk'] }), null);
 assert.equal(app.missionOf('maps', 'law'), 'lawMap'); assert.equal(app.missionOf('maps', 'sbe'), null);
 assert.equal([app.missionOf('checkin'), app.missionOf('paid'), app.missionOf('ontime')].join(), 'checkIn,paid,onTime');
 const { CHALLENGES, MISSION_KEYS, RACE_NAMES } = vm.runInContext('({ CHALLENGES, MISSION_KEYS, RACE_NAMES })', ctx);
@@ -99,7 +99,7 @@ const MENTI_LINK = vm.runInContext('MENTI_LINK', ctx);
 assert.ok(MENTI_LINK === '' || (/^https:\/\/www\.menti\.com\/\w+$/.test(MENTI_LINK) && new TextEncoder().encode(MENTI_LINK).length <= 42), 'link di Mentimeter sbagliato o troppo lungo per il QR');
 // Le missioni devono essere fattibili con il menu di partenza.
 const everyDish = [...MENU.daily, ...Object.values(MENU.seasonal).flat(), ...MENU.glutenFree];
-assert.ok(everyDish.some(d => d.al.includes('fish')), 'serve un piatto con il pesce (sfida 2)');
+assert.ok(everyDish.some(d => d.al.includes('nuts')), 'serve un piatto con le noci (sfida 2)');
 assert.ok([...MENU.daily, ...MENU.glutenFree].some(d => d.diet === 'vegan'), 'serve un piatto vegano sempre disponibile per l\'asporto (sfida 1)');
 assert.ok(CANTEENS.some(c => c.id === 'fasos') && CANTEENS.some(c => c.id === 'law'), 'servono le canteen FASoS e Law');
 

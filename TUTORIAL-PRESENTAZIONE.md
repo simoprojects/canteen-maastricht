@@ -66,7 +66,7 @@ Ti servono: un computer collegato al proiettore, internet, il tuo account Mentim
 
 ### Suggerimenti se qualcuno si blocca
 
-- **Sfida 2:** il piatto con il pesce (kibbeling) è nel menu del **venerdì**: nel Menu tocca "Fri". Per il filtro, tocca "Gluten-free".
+- **Sfida 2:** basta aprire un piatto con le noci (per esempio il banana bread o la carrot cake): tocca il piatto e guarda gli allergeni. Per il filtro, tocca "Gluten-free".
 - **Sfida 3:** per fare il check-in basta il pulsante **Simulate scan (demo)**: se il telefono chiede la fotocamera, si può dire di no.
 - **Sfida 1:** l'olandese si attiva con il pulsante **NL** in alto a destra.
 

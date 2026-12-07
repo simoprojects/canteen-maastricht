@@ -216,7 +216,7 @@ function missionOf(kind, value) {
   if (kind === 'cart' && value && value.diet === 'vegan') return 'vegan'; // piatto vegano nell'asporto
   if (kind === 'lang' && value === 'nl') return 'dutch';                // app passata in olandese
   if (kind === 'filter' && value === 'gf') return 'glutenFree';         // menu filtrato: solo senza glutine
-  if (kind === 'dish' && value && Array.isArray(value.al) && value.al.includes('fish')) return 'fish'; // scheda di un piatto con pesce
+  if (kind === 'dish' && value && Array.isArray(value.al) && value.al.includes('nuts')) return 'nuts'; // scheda di un piatto con le noci
   if (kind === 'maps' && value === 'law') return 'lawMap';              // mappa della canteen di Law
   if (kind === 'checkin') return 'checkIn';                             // presenza registrata al tavolo
   if (kind === 'paid') return 'paid';                                   // ordine da asporto pagato
@@ -331,7 +331,7 @@ let raceId = null;        // sfida scelta dall'indirizzo: 'race', 'race2' o 'rac
 // Missioni e nomi delle sfide → testo da mostrare.
 const MISSION_KEYS = {
   seat: 'raceSeat', vegan: 'raceVegan', dutch: 'raceDutch',
-  glutenFree: 'raceGlutenFree', fish: 'raceFish', lawMap: 'raceLawMap',
+  glutenFree: 'raceGlutenFree', nuts: 'raceNuts', lawMap: 'raceLawMap',
   checkIn: 'raceCheckIn', paid: 'racePaid', onTime: 'raceOnTime',
 };
 const RACE_NAMES = { race: 'raceName1', race2: 'raceName2', race3: 'raceName3' };
