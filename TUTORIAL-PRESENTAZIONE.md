@@ -68,7 +68,7 @@ Ti servono: un computer collegato al proiettore, internet, il tuo account Mentim
 
 - Ogni missione nell'app ha sotto, in piccolo, la strada da seguire (per esempio "Tap My card at the bottom").
 - **Sfida 1:** va bene qualsiasi canteen. Il QR si apre toccando **My card** in basso.
-- **Sfida 2:** basta aprire un piatto con le noci (per esempio il banana bread o la carrot cake): tocca il piatto e guarda gli allergeni. Per l'asporto va bene qualsiasi piatto: Home › Takeaway › **+**.
+- **Sfida 2:** basta aprire un piatto con le noci (la **frutta secca tostata in casa**, sotto "Snacks"): tocca il piatto e guarda gli allergeni. Per l'asporto va bene qualsiasi piatto: Home › Takeaway › **+**.
 - **Sfida 3:** durante la sfida il modulo delle idee in **Dinner** è aperto anche se non è giovedì. "Work with us!" si apre toccando **Jobs** in basso.
 - La sfida resta sempre in inglese, anche se qualcuno passa l'app in olandese.
 

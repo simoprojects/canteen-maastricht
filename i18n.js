@@ -92,7 +92,7 @@ const I18N = {
     // Asporto
     inBox: 'in a canteen box',
     takeawayIntro: 'Pay in the app and pick up your lunch, packed in a box provided by the canteen.',
-    seasonal: 'Seasonal specials',
+    seasonal: 'Of the day',
     everyDay: 'Every day',
     gfCorner: 'Gluten-free corner',
     gfNote: 'Prepared in a separate area and individually packed. Suitable for people with coeliac disease.',
@@ -122,7 +122,7 @@ const I18N = {
 
     // Menu
     menuTitle: 'Menu',
-    seasonNote: '{season} menu with seasonal produce. Different every day.',
+    seasonNote: 'Soup and lunch special change every day: ask at the counter.',
     alwaysAvailable: 'Always available, Monday to Friday.',
     filterAll: 'All',
     noMatch: 'No dishes match this filter.',
@@ -409,7 +409,7 @@ const I18N = {
     // Asporto
     inBox: 'in een kantinebox',
     takeawayIntro: 'Betaal in de app en haal je lunch op, verpakt in een box van de kantine.',
-    seasonal: 'Seizoensgerechten',
+    seasonal: 'Van de dag',
     everyDay: 'Elke dag',
     gfCorner: 'Glutenvrije hoek',
     gfNote: 'Bereid in een aparte ruimte en per stuk verpakt. Geschikt bij coeliakie.',
@@ -439,7 +439,7 @@ const I18N = {
 
     // Menu
     menuTitle: 'Menu',
-    seasonNote: '{season}menu met seizoensproducten. Elke dag anders.',
+    seasonNote: 'Soep en lunchspecial wisselen elke dag: vraag het aan de balie.',
     alwaysAvailable: 'Altijd verkrijgbaar, maandag t/m vrijdag.',
     filterAll: 'Alles',
     noMatch: 'Geen gerechten voor dit filter.',

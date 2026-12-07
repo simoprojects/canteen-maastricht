@@ -125,8 +125,8 @@ for (const d of all) {
 assert.ok(app.menuValid(MENU), 'il menu di partenza deve essere valido (stagione, piatti, nessun id ripetuto)');
 assert.equal(Object.keys(MENU.seasonal).join(), '1,2,3,4,5', 'menu stagionale da lunedì a venerdì');
 for (const [day, dishes] of Object.entries(MENU.seasonal)) {
-  assert.ok(dishes.some(d => d.diet === 'vegan') && dishes.some(d => d.cat === 'soup') && dishes.some(d => d.cat === 'main'),
-    'giorno ' + day + ': servono zuppa, piatto principale e opzione vegana');
+  assert.ok(dishes.some(d => d.cat === 'soup') && dishes.some(d => d.cat === 'main'),
+    'giorno ' + day + ': servono zuppa e lunch special');
 }
 assert.ok(MENU.daily.some(d => d.diet === 'vegan') && MENU.daily.some(d => d.diet === 'veg'), 'menu fisso: servono piatti vegani e vegetariani');
 const shown = filter => all.filter(d => app.matchesFilter(d, filter)).length;
