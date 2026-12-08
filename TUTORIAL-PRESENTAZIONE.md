@@ -43,9 +43,9 @@ Ti servono: un computer collegato al proiettore, internet, il tuo account Mentim
 | 6 · Sfida 1 "Ready, set, lunch!" | slide 2 (quiz) → poi slide 3 (classifica) |
 | 7 · Sfida 2 "Menu detective" | slide 4 (quiz) → poi slide 5 (classifica) |
 | 8 · Sfida 3 "Beat the clock" | slide 6 (quiz) → poi slide 7 (classifica finale) |
-| 9 · You pick (cena del mercoledì) | slide 8: nuvola di parole con i temi proposti |
+| 9 · You pick (cena del mercoledì) | niente |
 | 10 · One panel runs it all | niente |
-| 11 · Thanks! Would you use it? | slide 9: voto da 1 a 5, poi ringrazi e rispondi alle domande |
+| 11 · Thanks! Would you use it? | slide 8: voto da 1 a 5, poi ringrazi e rispondi alle domande |
 
 ### Come si gioca una sfida (slide 6, 7 e 8)
 
