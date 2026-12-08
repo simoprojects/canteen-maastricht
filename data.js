@@ -23,11 +23,11 @@ const REWARDS = {
 // Mentimeter dà più punti a chi è più veloce e somma i punti delle tre sfide nella classifica.
 const CHALLENGES = [
   // 1 · Ready, set, lunch!: posto prenotato in una canteen qualsiasi, QR personale aperto
-  { id: 'race', word: 'VLAAI', missions: ['seat', 'card'] },
+  { id: 'race', word: 'CAPPUCCINO', missions: ['seat', 'card'] },
   // 2 · Menu detective: piatto con le noci aperto, piatto qualsiasi nell'asporto
-  { id: 'race2', word: 'KROKET', missions: ['nuts', 'takeaway'] },
+  { id: 'race2', word: 'BISCUITS', missions: ['nuts', 'takeaway'] },
   // 3 · Beat the clock: idea per la cena del mercoledì, pagina "Work with us!"
-  { id: 'race3', word: 'STAMPPOT', missions: ['idea', 'jobs'] },
+  { id: 'race3', word: 'BANDITO', missions: ['idea', 'jobs'] },
 ];
 // Link di partecipazione della presentazione "Canteen Maastricht" su Mentimeter.
 // Attenzione: Mentimeter lo cambia quando scade il codice a 8 cifre (questo vale fino al 9/12/2026).

@@ -56,9 +56,9 @@ Ti servono: un computer collegato al proiettore, internet, il tuo account Mentim
    - tu premi **Invio** su Mentimeter (oppure il pulsante **Start countdown**): parte il tempo per rispondere, 2 minuti.
 4. Chi finisce le 2 missioni vede la **parola segreta** e preme **Type it on menti.com**, che apre direttamente Mentimeter, e la scrive lì.
 5. Le parole segrete (le maiuscole non contano):
-   - sfida 1: **VLAAI**
-   - sfida 2: **KROKET**
-   - sfida 3: **STAMPPOT**
+   - sfida 1: **CAPPUCCINO**
+   - sfida 2: **BISCUITS**
+   - sfida 3: **BANDITO**
 6. Quando il tempo finisce, Mentimeter mostra le risposte. Vai alla slide dopo: è la **classifica**, che somma i punti delle sfide giocate fino a lì. Chi risponde prima prende più punti (da 1000 a 500).
 7. Torna alla presentazione (scheda A) e vai avanti.
 
