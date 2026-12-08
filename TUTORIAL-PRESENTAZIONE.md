@@ -39,13 +39,13 @@ Ti servono: un computer collegato al proiettore, internet, il tuo account Mentim
 | 2 · The Bandito's new app (video) | niente |
 | 3 · The break is short, the line is not | niente |
 | 4 · Scan the app | niente |
-| 5 · How long do you wait for a seat? | slide 1: il pubblico vota (circa 30 secondi), poi leggi i risultati |
-| 6 · Sfida 1 "Ready, set, lunch!" | slide 2 (quiz) → poi slide 3 (classifica) |
-| 7 · Sfida 2 "Menu detective" | slide 4 (quiz) → poi slide 5 (classifica) |
-| 8 · Sfida 3 "Beat the clock" | slide 6 (quiz) → poi slide 7 (classifica finale) |
+| 5 · How long do you wait for a seat? | niente: fai la domanda a voce, per alzata di mano |
+| 6 · Sfida 1 "Ready, set, lunch!" | slide 1 (quiz) → poi slide 2 (classifica) |
+| 7 · Sfida 2 "Menu detective" | slide 3 (quiz) → poi slide 4 (classifica) |
+| 8 · Sfida 3 "Beat the clock" | slide 5 (quiz) → poi slide 6 (classifica finale) |
 | 9 · You pick (cena del mercoledì) | niente |
 | 10 · One panel runs it all | niente |
-| 11 · Thanks! Would you use it? | slide 8: voto da 1 a 5, poi ringrazi e rispondi alle domande |
+| 11 · Thanks! Would you use it? | slide 7: voto da 1 a 5, poi ringrazi e rispondi alle domande |
 
 ### Come si gioca una sfida (slide 6, 7 e 8)
 
