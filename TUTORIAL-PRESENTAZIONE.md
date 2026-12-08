@@ -53,7 +53,7 @@ Ti servono: un computer collegato al proiettore, internet, il tuo account Mentim
 2. Passa a Mentimeter (scheda B) e porta la presentazione sulla domanda del quiz di quella sfida.
 3. Di' "3, 2, 1, via!":
    - il pubblico preme **Start** nell'app;
-   - tu premi **Invio** su Mentimeter (oppure il pulsante **Start countdown**): parte il tempo per rispondere, 3 minuti.
+   - tu premi **Invio** su Mentimeter (oppure il pulsante **Start countdown**): parte il tempo per rispondere, 2 minuti.
 4. Chi finisce le 2 missioni vede la **parola segreta** e preme **Type it on menti.com**, che apre direttamente Mentimeter, e la scrive lì.
 5. Le parole segrete (le maiuscole non contano):
    - sfida 1: **VLAAI**
